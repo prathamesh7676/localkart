@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalKart - Explore Local</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LocalKart <span>&bull; Marketplace</span></div>
+        <div class="user-location" id="userLocationDisplay">
+            <span id="locationText">📍 Set Location</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#shop" class="active">Explore</a></li>
+                <li><a href="seller.html">Partners</a></li>
+                <li><a href="#" onclick="toggleCart()">Crate 🛒</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Whatever you need,<br>it's around the corner.</h1>
+        <p>Shop inventory from the best local stores in your city.</p>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search 'Sony Headphones' or 'Yoga Mat'">
+            <button class="btn-primary" id="findNearMeBtn">Find Near Me</button>
+        </div>
+    </section>
+
+    <section id="shop">
+        <div class="section-header">
+            <div class="filters">
+                <button class="active" data-category="all">All</button>
+                <button data-category="electronics">Electronics</button>
+                <button data-category="fashion">Fashion</button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Products injected here -->
+        </div>
+    </section>
+
+    <section id="retailers">
+        <h2>For Local Retailers</h2>
+        <p>Turn your physical store into a digital powerhouse.</p>
+
+        <div class="pricing-container">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">₹499<span>/mo</span></div>
+                <p>Essential tools for small shops.</p>
+                <ul class="features-list">
+                    <li>✓ 50 Product Listings</li>
+                    <li>✓ Store Profile</li>
+                    <li>✓ Basic Analytics</li>
+                </ul>
+                <button class="btn-outline" onclick="subscribe('starter')">Start Trial</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <h3>Growth</h3>
+                <div class="price">₹1999<span>/mo</span></div>
+                <p>Everything you need to scale.</p>
+                <ul class="features-list">
+                    <li>✓ Unlimited Listings</li>
+                    <li>✓ Priority Support</li>
+                    <li>✓ Featured Placement</li>
+                    <li>✓ Advanced Insights</li>
+                </ul>
+                <button class="btn-primary" onclick="subscribe('growth')">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Crate <span id="cartCount" class="cart-badge">0</span></h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart Items injected here -->
+            <p style="text-align:center; color:#64748b; margin-top:50px;">Your crate is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn-primary" style="width:100%" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
